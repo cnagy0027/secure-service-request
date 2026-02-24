@@ -1,0 +1,7 @@
+flask>=3.0
+auth0-api-python
+auth0-server-python>=1.0.0b7
+flask[async]>=2.0.0
+python-dotenv>=1.0.0
+requests
+nest_asyncio

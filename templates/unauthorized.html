@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unauthorized</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <img src="https://cdn.auth0.com/quantum-assets/dist/latest/logos/auth0/auth0-lockup-en-ondark.png"
+         alt="Auth0 Logo" class="logo">
+
+    <div class="error-block">
+      <div class="error-icon">🚫</div>
+      <h1>Access Denied</h1>
+
+      {% if user %}
+        {% if required_role %}
+          <p>Hi <strong>{{ user.name }}</strong>, your account doesn't have the
+             <span class="badge badge-{{ required_role }}">{{ required_role }}</span>
+             role needed to view this page.</p>
+        {% else %}
+          <p>Hi <strong>{{ user.name }}</strong>, your account hasn't been assigned a role yet.
+             Please contact an administrator.</p>
+        {% endif %}
+      {% else %}
+        <p>You must be logged in to view this page.</p>
+      {% endif %}
+
+      <div class="actions">
+        <a href="/" class="button secondary">Back to Home</a>
+        {% if user %}
+          <a href="/logout" class="button logout">Log Out</a>
+        {% else %}
+          <a href="/login" class="button">Log In</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

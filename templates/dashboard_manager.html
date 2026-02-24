@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manager Dashboard – Service Portal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container wide">
+
+  <div class="topbar">
+    <div class="topbar-left">
+      {% if user.picture %}<img src="{{ user.picture }}" class="avatar" alt="">{% endif %}
+      <div>
+        <strong>{{ user.name }}</strong>
+        <span class="badge badge-manager">manager</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="/profile" class="button secondary small">Profile</a>
+      <a href="/logout"  class="button logout small">Log Out</a>
+    </div>
+  </div>
+
+  <h1>All Service Requests</h1>
+
+  <!-- ── Pending requests ───────────────────────── -->
+  <div class="card section">
+    <h2>Pending Review <span class="count">{{ pending|length }}</span></h2>
+
+    {% if pending %}
+    <table class="requests-table">
+      <thead>
+        <tr>
+          <th>Employee</th>
+          <th>Item</th>
+          <th>Reason</th>
+          <th>Submitted</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for req in pending %}
+        <tr>
+          <td>
+            <strong>{{ req.user_name }}</strong><br>
+            <span class="muted small-text">{{ req.user_email }}</span>
+          </td>
+          <td><strong>{{ req.item }}</strong></td>
+          <td class="muted">{{ req.reason }}</td>
+          <td class="muted small-text">{{ req.created_at[:10] }}</td>
+          <td>
+            <div class="action-buttons">
+              <form action="/portal/manager/resolve/{{ req.id }}" method="POST" style="display:inline">
+                <input type="hidden" name="action" value="approved">
+                <button type="submit" class="button approve small">✓ Approve</button>
+              </form>
+              <form action="/portal/manager/resolve/{{ req.id }}" method="POST" style="display:inline">
+                <input type="hidden" name="action" value="denied">
+                <button type="submit" class="button deny small">✗ Deny</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+      <p class="muted">No requests are waiting for review. 🎉</p>
+    {% endif %}
+  </div>
+
+  <!-- ── Resolved requests ──────────────────────── -->
+  <div class="card section">
+    <h2>Resolved <span class="count">{{ resolved|length }}</span></h2>
+
+    {% if resolved %}
+    <table class="requests-table">
+      <thead>
+        <tr>
+          <th>Employee</th>
+          <th>Item</th>
+          <th>Reason</th>
+          <th>Submitted</th>
+          <th>Status</th>
+          <th>Resolved</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for req in resolved %}
+        <tr>
+          <td>
+            <strong>{{ req.user_name }}</strong><br>
+            <span class="muted small-text">{{ req.user_email }}</span>
+          </td>
+          <td><strong>{{ req.item }}</strong></td>
+          <td class="muted">{{ req.reason }}</td>
+          <td class="muted small-text">{{ req.created_at[:10] }}</td>
+          <td><span class="status-badge status-{{ req.status }}">{{ req.status }}</span></td>
+          <td class="muted small-text">{{ req.resolved_at[:10] if req.resolved_at else '—' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+      <p class="muted">No resolved requests yet.</p>
+    {% endif %}
+  </div>
+
+</div>
+</body>
+</html>

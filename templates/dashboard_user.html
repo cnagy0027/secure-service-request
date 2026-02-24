@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Requests – Service Portal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container wide">
+
+  <div class="topbar">
+    <div class="topbar-left">
+      {% if user.picture %}<img src="{{ user.picture }}" class="avatar" alt="">{% endif %}
+      <div>
+        <strong>{{ user.name }}</strong>
+        <span class="badge badge-user">user</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="/profile" class="button secondary small">Profile</a>
+      <a href="/logout"  class="button logout small">Log Out</a>
+    </div>
+  </div>
+
+  <h1>My Service Requests</h1>
+
+  <!-- ── New request form ───────────────────────── -->
+  <div class="card section">
+    <h2>Submit a New Request</h2>
+
+    {% if error %}
+      <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    <form action="/portal/user/submit" method="POST">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="item">Item</label>
+          <select name="item" id="item" required>
+            <option value="" disabled selected>Select item…</option>
+            {% for it in valid_items %}
+              <option value="{{ it }}">{{ it }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group grow">
+          <label for="reason">Reason</label>
+          <input type="text" name="reason" id="reason"
+                 placeholder="Briefly describe why you need this…" required>
+        </div>
+        <div class="form-group align-end">
+          <button type="submit" class="button">Submit</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- ── Request list ───────────────────────────── -->
+  <div class="card section">
+    <h2>My Requests <span class="count">{{ requests|length }}</span></h2>
+
+    {% if requests %}
+    <table class="requests-table">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Reason</th>
+          <th>Submitted</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for req in requests %}
+        <tr>
+          <td><strong>{{ req.item }}</strong></td>
+          <td class="muted">{{ req.reason }}</td>
+          <td class="muted small-text">{{ req.created_at[:10] }}</td>
+          <td><span class="status-badge status-{{ req.status }}">{{ req.status }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+      <p class="muted">You haven't submitted any requests yet. Use the form above to get started.</p>
+    {% endif %}
+  </div>
+
+</div>
+</body>
+</html>

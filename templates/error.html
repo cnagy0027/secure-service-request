@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Error</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <img src="https://cdn.auth0.com/quantum-assets/dist/latest/logos/auth0/auth0-lockup-en-ondark.png"
+         alt="Auth0 Logo" class="logo">
+    <div class="error-block">
+      <div class="error-icon">⚠️</div>
+      <h1>Something went wrong</h1>
+      <p class="error-detail">{{ error }}</p>
+      <a href="/" class="button secondary">Back to Home</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>
